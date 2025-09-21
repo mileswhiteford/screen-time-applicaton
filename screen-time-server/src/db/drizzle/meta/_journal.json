@@ -1,0 +1,34 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1758200841390,
+      "tag": "0000_youthful_trauma",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1758325200387,
+      "tag": "0001_happy_rick_jones",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1758325254982,
+      "tag": "0002_friendly_falcon",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1758325489489,
+      "tag": "0003_aberrant_jack_flag",
+      "breakpoints": true
+    }
+  ]
+}
