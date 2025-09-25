@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "screen-time-app",
-    "slug": "screen-time-app",
+    "name": "screen-time-front",
+    "slug": "screen-time-front",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "screentime",
+    "scheme": "screentimefront",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
@@ -39,11 +39,18 @@
           }
         }
       ],
-      "expo-localization"
+      "expo-localization",
+      "expo-secure-store"
     ],
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "d436aa98-b768-49fe-88c8-d582feafb342"
+      }
     }
   }
 }

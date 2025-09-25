@@ -1,10 +1,14 @@
 import { ScreenMinutesService } from "./screen-minutes.service";
-import { CreateScreenMinutesDto } from "./dto/create-screen-minutes.dto";
+import { ScreenMinutesDto } from "./dto/screen-minutes.dto";
+import { JwtAuthGuard } from "src/auth/jwt-auth.guard";
 export declare class ScreenMinutesController {
     private screenMinutesService;
-    constructor(screenMinutesService: ScreenMinutesService);
-    create(createScreenMinutesDto: CreateScreenMinutesDto): Promise<import("postgres").RowList<never[]>>;
-    getStats(userId: string): Promise<{
+    private jwtAuthGaurd;
+    constructor(screenMinutesService: ScreenMinutesService, jwtAuthGaurd: JwtAuthGuard);
+    create(ScreenMinutesDto: ScreenMinutesDto, authHeader: string): Promise<import("postgres").RowList<never[]>>;
+    getStats(authHeader: string): Promise<{
+        name: string;
+        username: string;
         totalMinutes: number;
         dailyMinutes: number | null;
         daysSubmitted: number;

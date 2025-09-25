@@ -7,8 +7,8 @@ import { z } from 'zod';
 export const users = pgTable('users', {
   id: uuid('id').primaryKey().defaultRandom(),
   email: varchar('email', { length: 255 }).notNull().unique(),
-  firstName: varchar('first_name', { length: 100 }).notNull(),
-  lastName: varchar('last_name', { length: 100 }).notNull(),
+  name: varchar('name', { length: 100 }).notNull(),
+  username: varchar('username', { length: 50 }).notNull().unique(), 
   password: text('password').notNull(),
   isActive: boolean('is_active').default(true),
   dailyMinutes: integer('daily_minutes'),
@@ -23,8 +23,8 @@ export const users = pgTable('users', {
 // Zod schemas for validation
 export const insertUserSchema = createInsertSchema(users, {
   email: z.string().email(),
-  firstName: z.string().min(1).max(100),
-  lastName: z.string().min(1).max(100),
+  name: z.string().min(1).max(100),
+  username: z.string().min(1).max(100),
   password: z.string().min(6),
 });
 

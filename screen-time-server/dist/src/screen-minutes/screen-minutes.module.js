@@ -10,12 +10,13 @@ exports.ScreenMinutesModule = void 0;
 const common_1 = require("@nestjs/common");
 const screen_minutes_service_1 = require("./screen-minutes.service");
 const screen_minutes_controller_1 = require("./screen-minutes.controller");
+const auth_module_1 = require("../auth/auth.module");
 let ScreenMinutesModule = class ScreenMinutesModule {
 };
 exports.ScreenMinutesModule = ScreenMinutesModule;
 exports.ScreenMinutesModule = ScreenMinutesModule = __decorate([
     (0, common_1.Module)({
-        imports: [],
+        imports: [auth_module_1.AuthModule],
         providers: [screen_minutes_service_1.ScreenMinutesService],
         controllers: [screen_minutes_controller_1.ScreenMinutesController]
     })

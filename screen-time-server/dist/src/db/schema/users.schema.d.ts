@@ -39,8 +39,8 @@ export declare const users: import("drizzle-orm/pg-core").PgTableWithColumns<{
         }, {}, {
             length: 255;
         }>;
-        firstName: import("drizzle-orm/pg-core").PgColumn<{
-            name: "first_name";
+        name: import("drizzle-orm/pg-core").PgColumn<{
+            name: "name";
             tableName: "users";
             dataType: "string";
             columnType: "PgVarchar";
@@ -58,8 +58,8 @@ export declare const users: import("drizzle-orm/pg-core").PgTableWithColumns<{
         }, {}, {
             length: 100;
         }>;
-        lastName: import("drizzle-orm/pg-core").PgColumn<{
-            name: "last_name";
+        username: import("drizzle-orm/pg-core").PgColumn<{
+            name: "username";
             tableName: "users";
             dataType: "string";
             columnType: "PgVarchar";
@@ -75,7 +75,7 @@ export declare const users: import("drizzle-orm/pg-core").PgTableWithColumns<{
             identity: undefined;
             generated: undefined;
         }, {}, {
-            length: 100;
+            length: 50;
         }>;
         password: import("drizzle-orm/pg-core").PgColumn<{
             name: "password";
@@ -270,8 +270,8 @@ export declare const insertUserSchema: import("drizzle-zod").BuildSchema<"insert
     }, {}, {
         length: 255;
     }>;
-    firstName: import("drizzle-orm/pg-core").PgColumn<{
-        name: "first_name";
+    name: import("drizzle-orm/pg-core").PgColumn<{
+        name: "name";
         tableName: "users";
         dataType: "string";
         columnType: "PgVarchar";
@@ -289,8 +289,8 @@ export declare const insertUserSchema: import("drizzle-zod").BuildSchema<"insert
     }, {}, {
         length: 100;
     }>;
-    lastName: import("drizzle-orm/pg-core").PgColumn<{
-        name: "last_name";
+    username: import("drizzle-orm/pg-core").PgColumn<{
+        name: "username";
         tableName: "users";
         dataType: "string";
         columnType: "PgVarchar";
@@ -306,7 +306,7 @@ export declare const insertUserSchema: import("drizzle-zod").BuildSchema<"insert
         identity: undefined;
         generated: undefined;
     }, {}, {
-        length: 100;
+        length: 50;
     }>;
     password: import("drizzle-orm/pg-core").PgColumn<{
         name: "password";
@@ -463,8 +463,8 @@ export declare const insertUserSchema: import("drizzle-zod").BuildSchema<"insert
     }, {}, {}>;
 }, {
     email: z.ZodString;
-    firstName: z.ZodString;
-    lastName: z.ZodString;
+    name: z.ZodString;
+    username: z.ZodString;
     password: z.ZodString;
 }, undefined>;
 export declare const selectUserSchema: import("drizzle-zod").BuildSchema<"select", {
@@ -504,8 +504,8 @@ export declare const selectUserSchema: import("drizzle-zod").BuildSchema<"select
     }, {}, {
         length: 255;
     }>;
-    firstName: import("drizzle-orm/pg-core").PgColumn<{
-        name: "first_name";
+    name: import("drizzle-orm/pg-core").PgColumn<{
+        name: "name";
         tableName: "users";
         dataType: "string";
         columnType: "PgVarchar";
@@ -523,8 +523,8 @@ export declare const selectUserSchema: import("drizzle-zod").BuildSchema<"select
     }, {}, {
         length: 100;
     }>;
-    lastName: import("drizzle-orm/pg-core").PgColumn<{
-        name: "last_name";
+    username: import("drizzle-orm/pg-core").PgColumn<{
+        name: "username";
         tableName: "users";
         dataType: "string";
         columnType: "PgVarchar";
@@ -540,7 +540,7 @@ export declare const selectUserSchema: import("drizzle-zod").BuildSchema<"select
         identity: undefined;
         generated: undefined;
     }, {}, {
-        length: 100;
+        length: 50;
     }>;
     password: import("drizzle-orm/pg-core").PgColumn<{
         name: "password";

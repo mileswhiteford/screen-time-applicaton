@@ -1,7 +1,9 @@
-import { CreateScreenMinutesDto } from "./dto/create-screen-minutes.dto";
+import { ScreenMinutesDto } from "./dto/screen-minutes.dto";
 export declare class ScreenMinutesService {
-    create(createScreenMinutesDto: CreateScreenMinutesDto): Promise<import("postgres").RowList<never[]>>;
+    create(ScreenMinutesDto: ScreenMinutesDto): Promise<import("postgres").RowList<never[]>>;
     getUserStats(usersId: string): Promise<{
+        name: string;
+        username: string;
         totalMinutes: number;
         dailyMinutes: number | null;
         daysSubmitted: number;

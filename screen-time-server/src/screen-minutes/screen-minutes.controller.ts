@@ -1,18 +1,24 @@
-import { Body, Controller, Post, Param, Get } from "@nestjs/common";
+import { Body, Controller, Post, Param, Get, Headers } from "@nestjs/common";
 import { ScreenMinutesService } from "./screen-minutes.service";
-import { CreateScreenMinutesDto } from "./dto/create-screen-minutes.dto";
+import { ScreenMinutesDto } from "./dto/screen-minutes.dto";
+import { JwtAuthGuard } from "src/auth/jwt-auth.guard";
 
 @Controller('screen-minutes')
 export class ScreenMinutesController {
-    constructor(private screenMinutesService: ScreenMinutesService) {}
+    constructor(
+        private screenMinutesService: ScreenMinutesService, 
+        private jwtAuthGaurd: JwtAuthGuard
+    ) {}
 
     @Post('minutes')
-    async create(@Body() createScreenMinutesDto: CreateScreenMinutesDto) {
-        return await this.screenMinutesService.create(createScreenMinutesDto)
+    async create(@Body() ScreenMinutesDto: ScreenMinutesDto, @Headers('Authorization') authHeader: string) {
+        const userId = await this.jwtAuthGaurd.validateRequest(authHeader)
+        return await this.screenMinutesService.create({...ScreenMinutesDto, userId: userId})
     }
 
-    @Get('stats/:userId')
-    async getStats(@Param('userId') userId: string) {
+    @Get('stats')
+    async getStats(@Headers('Authorization') authHeader: string) {
+        const userId = await this.jwtAuthGaurd.validateRequest(authHeader)
         return await this.screenMinutesService.getUserStats(userId)
     }
 }

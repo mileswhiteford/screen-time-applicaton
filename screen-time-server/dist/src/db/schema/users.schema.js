@@ -9,8 +9,8 @@ const zod_1 = require("zod");
 exports.users = (0, pg_core_3.pgTable)('users', {
     id: (0, pg_core_3.uuid)('id').primaryKey().defaultRandom(),
     email: (0, pg_core_3.varchar)('email', { length: 255 }).notNull().unique(),
-    firstName: (0, pg_core_3.varchar)('first_name', { length: 100 }).notNull(),
-    lastName: (0, pg_core_3.varchar)('last_name', { length: 100 }).notNull(),
+    name: (0, pg_core_3.varchar)('name', { length: 100 }).notNull(),
+    username: (0, pg_core_3.varchar)('username', { length: 50 }).notNull().unique(),
     password: (0, pg_core_3.text)('password').notNull(),
     isActive: (0, pg_core_3.boolean)('is_active').default(true),
     dailyMinutes: (0, pg_core_1.integer)('daily_minutes'),
@@ -23,8 +23,8 @@ exports.users = (0, pg_core_3.pgTable)('users', {
 });
 exports.insertUserSchema = (0, drizzle_zod_1.createInsertSchema)(exports.users, {
     email: zod_1.z.string().email(),
-    firstName: zod_1.z.string().min(1).max(100),
-    lastName: zod_1.z.string().min(1).max(100),
+    name: zod_1.z.string().min(1).max(100),
+    username: zod_1.z.string().min(1).max(100),
     password: zod_1.z.string().min(6),
 });
 exports.selectUserSchema = (0, drizzle_zod_1.createSelectSchema)(exports.users);
